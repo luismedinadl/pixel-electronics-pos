@@ -1,0 +1,16 @@
+{
+  "name": "pixel-electronics-pos",
+  "version": "2.0.0",
+  "description": "Sistema profesional de punto de venta para Pixel Electronics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": ["pos", "sales", "inventory", "nodejs"],
+  "author": "Luis Ernesto Medina de Lira",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": { "node": ">=18" }
+}
