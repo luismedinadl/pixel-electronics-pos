@@ -1,13 +1,14 @@
 # Pixel Electronics POS
 
-Sistema web de punto de venta basado en los requisitos de las prácticas de Administración de Proyectos de TI. Incluye autenticación, roles, productos, inventario en tiempo real, clientes, ventas, tickets, reportes, auditoría y respaldos.
+Sistema web de punto de venta basado en los requisitos de las prácticas de Administración de Proyectos de TI. Incluye autenticación, roles, productos, inventario en tiempo real, clientes, ventas, tickets, reportes, auditoría y respaldos. En producción utiliza PostgreSQL (Neon) y en desarrollo puede funcionar con almacenamiento local.
 
 ## Inicio rápido
 
-Requiere Node.js 18 o posterior. No necesita instalar dependencias ni requiere Internet.
+Requiere Node.js 18 o posterior.
 
 ```powershell
 cd backend
+npm install
 npm start
 ```
 
@@ -44,7 +45,7 @@ Los permisos se validan en el servidor; ocultar botones en la interfaz no es el 
 
 ## Manual técnico
 
-La aplicación usa Node.js nativo y una API HTTP sin dependencias externas. Los datos se guardan de forma atómica en `backend/data/database.json`; las contraseñas se derivan con `scrypt`, las sesiones usan tokens aleatorios con vencimiento de ocho horas y las operaciones importantes generan eventos de auditoría.
+La aplicación usa Node.js y una API HTTP. Cuando está definida la variable `DATABASE_URL`, los datos se conservan en PostgreSQL y los respaldos se guardan en la tabla `pos_backups`. Sin esa variable, el desarrollo local utiliza `backend/data/database.json`. Las contraseñas se derivan con `scrypt`, las sesiones usan tokens aleatorios con vencimiento de ocho horas y las operaciones importantes generan eventos de auditoría.
 
 Estructura:
 
@@ -52,7 +53,7 @@ Estructura:
 backend/
   server.js        Servidor, API, autorización y persistencia
   server.test.js   Pruebas funcionales CP01-CP14
-  data/            Base de datos y respaldos creados en ejecución
+  data/            Almacenamiento local alternativo para desarrollo
 public/
   index.html       Interfaz accesible y responsiva
   app.js           Cliente de la API y lógica de presentación
@@ -72,6 +73,6 @@ Las pruebas usan una base temporal y no modifican la información operativa.
 
 - Se validan tipos, cantidades, stock, SKU únicos, contraseñas y permisos en el backend.
 - Una venta verifica todo el carrito antes de modificar existencias.
-- La escritura de la base usa un archivo temporal y reemplazo atómico para evitar archivos parciales.
+- En producción, la persistencia se realiza en PostgreSQL mediante `DATABASE_URL`; el modo local usa reemplazo atómico del archivo JSON.
 - Las rutas estáticas bloquean recorridos fuera de la carpeta pública y sirven cabeceras de seguridad.
 - Para producción multiusuario de alto volumen se recomienda sustituir el archivo JSON por PostgreSQL/MySQL, usar HTTPS y almacenar sesiones en Redis.

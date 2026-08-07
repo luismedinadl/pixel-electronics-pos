@@ -12,5 +12,8 @@
   "author": "Luis Ernesto Medina de Lira",
   "license": "ISC",
   "type": "commonjs",
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
 }
